@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mark Gomez — Sr. Data Center Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080a0c;
+    --dark: #0d1117;
+    --panel: #111820;
+    --border: rgba(0, 200, 160, 0.15);
+    --border-bright: rgba(0, 200, 160, 0.4);
+    --teal: #00c8a0;
+    --teal-dim: rgba(0, 200, 160, 0.08);
+    --teal-glow: rgba(0, 200, 160, 0.25);
+    --amber: #f5a623;
+    --text: #c8d8e8;
+    --text-dim: #607080;
+    --text-bright: #e8f4ff;
+    --mono: 'Share Tech Mono', monospace;
+    --display: 'Bebas Neue', sans-serif;
+    --body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: var(--body);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── GRID BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,200,160,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,200,160,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── SCANLINE OVERLAY ── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8, 10, 12, 0.92);
+    backdrop-filter: blur(12px);
+  }
+
+  nav .inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--teal);
+    letter-spacing: 0.1em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--teal); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 56px;
+    position: relative;
+  }
+
+  .hero-content { padding: 5rem 0 4rem; }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.1s forwards;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--teal);
+  }
+
+  h1.hero-name {
+    font-family: var(--display);
+    font-size: clamp(4rem, 10vw, 8rem);
+    line-height: 0.9;
+    color: var(--text-bright);
+    letter-spacing: 0.02em;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+
+  h1.hero-name span { color: var(--teal); }
+
+  .hero-title {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.3s forwards;
+  }
+
+  .hero-bio {
+    max-width: 600px;
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.4s forwards;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.5s forwards;
+  }
+
+  .stat {
+    border-left: 2px solid var(--teal);
+    padding-left: 1rem;
+  }
+
+  .stat-num {
+    font-family: var(--display);
+    font-size: 2.2rem;
+    color: var(--text-bright);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section { padding: 5rem 0; position: relative; z-index: 1; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 0.15em;
+  }
+
+  h2.section-title {
+    font-family: var(--display);
+    font-size: 2.8rem;
+    color: var(--text-bright);
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border-bright), transparent);
+  }
+
+  /* ── EXPERIENCE ── */
+  .timeline { position: relative; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--teal), transparent);
+  }
+
+  .job {
+    padding-left: 2rem;
+    margin-bottom: 3rem;
+    position: relative;
+    opacity: 0;
+    transform: translateX(-16px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+
+  .job.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .job::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 8px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 12px var(--teal-glow);
+  }
+
+  .job-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.4rem;
+  }
+
+  .job-title {
+    font-family: var(--body);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-bright);
+  }
+
+  .job-period {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--teal-dim);
+  }
+
+  .job-company {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--amber);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.75rem;
+  }
+
+  .job-desc {
+    font-size: 13.5px;
+    color: var(--text-dim);
+    line-height: 1.75;
+  }
+
+  .job-desc ul {
+    padding-left: 1.1rem;
+    margin-top: 0.5rem;
+  }
+
+  .job-desc li { margin-bottom: 4px; }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-group {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    background: var(--panel);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+
+  .skill-group.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .skill-group::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+  }
+
+  .skill-group-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text);
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: rgba(0,200,160,0.04);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .tag:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  /* ── EDUCATION ── */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    background: var(--panel);
+    border-radius: 4px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+
+  .edu-card.visible { opacity: 1; transform: translateY(0); }
+
+  .edu-degree {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-bright);
+    margin-bottom: 4px;
+  }
+
+  .edu-school {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--amber);
+    margin-bottom: 6px;
+  }
+
+  .edu-period {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  /* ── CERTIFICATIONS ── */
+  .cert-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  .cert {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--panel);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.4s, transform 0.4s;
+  }
+
+  .cert.visible { opacity: 1; transform: translateY(0); }
+
+  .cert-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+    flex-shrink: 0;
+    margin-top: 6px;
+    box-shadow: 0 0 8px var(--teal-glow);
+  }
+
+  .cert-name {
+    font-size: 13.5px;
+    color: var(--text-bright);
+    font-weight: 400;
+  }
+
+  .cert-issuer {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  /* ── RECOMMENDATION ── */
+  .rec {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    background: var(--panel);
+    position: relative;
+    max-width: 600px;
+  }
+
+  .rec::before {
+    content: '"';
+    font-family: var(--display);
+    font-size: 6rem;
+    color: var(--teal);
+    opacity: 0.15;
+    position: absolute;
+    top: -1rem;
+    left: 1.5rem;
+    line-height: 1;
+  }
+
+  .rec-text {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+    position: relative;
+  }
+
+  .rec-author {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--teal);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer .inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-name {
+    font-family: var(--display);
+    font-size: 1.4rem;
+    color: var(--text-bright);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .footer-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--teal); }
+
+  .footer-copy {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    width: 100%;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 6px var(--teal-glow); }
+    50%       { box-shadow: 0 0 18px var(--teal-glow); }
+  }
+
+  .job::before { animation: pulse 3s ease-in-out infinite; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    h1.hero-name { font-size: 3.5rem; }
+    .hero-stats { gap: 1.5rem; }
+    .nav-links { display: none; }
+    .job-header { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="inner">
+    <span class="nav-logo">MG://portfolio</span>
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-tag">Available for opportunities · San Jose, CA</div>
+      <h1 class="hero-name">Mark<br><span>Gomez</span></h1>
+      <div class="hero-title">SR. DATA CENTER ENGINEER &nbsp;·&nbsp; SOFTWARE ENGINEER &nbsp;·&nbsp; IT / AI / ML / LLM</div>
+      <p class="hero-bio">
+        The future of software engineering is quietly being forged inside the vast, humming ecosystems of modern data centers — cathedrals of computation where millions of processors collaborate to power the digital world. Tomorrow's engineers will orchestrate planetary-scale systems that think, adapt, and optimize in real time.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">16+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Companies</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">NVIDIA</div>
+          <div class="stat-label">Current Employer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Experience</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Sr. Data Center Engineer</div>
+          <div class="job-period">Jun 2025 – Present</div>
+        </div>
+        <div class="job-company">NVIDIA &nbsp;·&nbsp; Full-time &nbsp;·&nbsp; California, United States</div>
+        <div class="job-desc">Leading data center engineering operations at one of the world's most advanced AI computing companies. Overseeing IT operations, infrastructure, and high-density compute deployments powering AI/ML workloads at scale.</div>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">IT Technician</div>
+          <div class="job-period">May 2023 – Present</div>
+        </div>
+        <div class="job-company">NVIDIA &nbsp;·&nbsp; Contract &nbsp;·&nbsp; United States</div>
+        <div class="job-desc">AI appliance and network device installation, maintenance and support. Data center operations supporting NVIDIA's global infrastructure footprint.</div>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Freelance Software Developer</div>
+          <div class="job-period">Sep 2022 – Present</div>
+        </div>
+        <div class="job-company">Self-employed &nbsp;·&nbsp; Remote</div>
+        <div class="job-desc">Independent software development work across web technologies including HTML, CSS, JavaScript, Node.js, and C. Building client solutions while continuously expanding full-stack capabilities.</div>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Datacenter Operations</div>
+          <div class="job-period">Jan 2020 – Dec 2022</div>
+        </div>
+        <div class="job-company">Cyxtera Technologies &nbsp;·&nbsp; Full-time &nbsp;·&nbsp; Santa Clara County, CA</div>
+        <div class="job-desc">
+          <ul>
+            <li>Provided 24x7 customer service support including billable requests and physical security</li>
+            <li>Troubleshot and isolated root cause of problems for customers and support staff</li>
+            <li>Installed and troubleshot all copper and fiber customer cross-connects</li>
+            <li>Maintained documentation of network systems, cross connects, and circuit audits</li>
+            <li>Monitored and controlled Data Center access to prevent unauthorized entry</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Installation Specialist</div>
+          <div class="job-period">Jun 2018 – Jan 2020</div>
+        </div>
+        <div class="job-company">Cyxtera Technologies &nbsp;·&nbsp; Santa Clara, CA</div>
+        <div class="job-desc">
+          <ul>
+            <li>Built customer colocation infrastructure to exact specifications and industry standards</li>
+            <li>Executed complete structured cabling installations including wire management, labelling, and testing</li>
+            <li>Installed physical security access systems integrated with building controls</li>
+            <li>Ensured hot/cold isle containment configurations per engineering team specifications</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Data Center Tech II</div>
+          <div class="job-period">Jul 2017 – May 2018</div>
+        </div>
+        <div class="job-company">Cyxtera Technologies &nbsp;·&nbsp; Santa Clara, CA</div>
+        <div class="job-desc">24/7 data center support, critical systems backup, structured cabling assistance, and monitoring of all critical systems. Collaborated with software and networking engineers to ensure security and efficiency.</div>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Data Center Tech</div>
+          <div class="job-period">Jun 2014 – Jul 2017</div>
+        </div>
+        <div class="job-company">CenturyLink (Formerly Savvis Inc.)</div>
+        <div class="job-desc">24/7 data center support, preventive maintenance, structured cabling, hardware racking and stacking, and monitoring of all critical systems. Worked directly with customers, contractors, and support staff.</div>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Technical Support Analyst</div>
+          <div class="job-period">Oct 2008 – Jul 2014</div>
+        </div>
+        <div class="job-company">SAVVIS Inc.</div>
+        <div class="job-desc">
+          <ul>
+            <li>Provided technical assistance for computer systems, software, and hardware queries</li>
+            <li>Resolved LAN, WAN, and systems technical problems</li>
+            <li>Created training manuals and trained users</li>
+            <li>Ran diagnostic programs to resolve recurring malfunctions</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Skills</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Infrastructure</div>
+        <div class="skill-tags">
+          <span class="tag">Data Centers</span>
+          <span class="tag">TCP/IP</span>
+          <span class="tag">Structured Cabling</span>
+          <span class="tag">Physical Security</span>
+          <span class="tag">ITIL</span>
+          <span class="tag">Server Hardware</span>
+          <span class="tag">Managed Services</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Software & Dev</div>
+        <div class="skill-tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">C Language</span>
+          <span class="tag">Python</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Git</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Emerging Tech</div>
+        <div class="skill-tags">
+          <span class="tag">AI / ML</span>
+          <span class="tag">LLM</span>
+          <span class="tag">AI Appliances</span>
+          <span class="tag">Data Analysis</span>
+          <span class="tag">Full Stack Web</span>
+          <span class="tag">Relational DBs</span>
+          <span class="tag">MySQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Operations</div>
+        <div class="skill-tags">
+          <span class="tag">24/7 Support</span>
+          <span class="tag">Troubleshooting</span>
+          <span class="tag">Ticket Systems</span>
+          <span class="tag">Preventive Maint.</span>
+          <span class="tag">Documentation</span>
+          <span class="tag">Training</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" id="education">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Education</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-degree">Bachelor's Degree</div>
+        <div class="edu-degree" style="font-size:13px; font-weight:300; color: var(--text); margin-bottom: 8px;">Computer & Information Sciences and Support Services</div>
+        <div class="edu-school">Western Governors University</div>
+        <div class="edu-period">Apr 2023 – May 2027</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">Full Stack Web Development</div>
+        <div class="edu-school">Kingsland University</div>
+        <div class="edu-period">Oct 2021 – Oct 2022</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section" id="certifications">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Certifications</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="cert-list">
+      <div class="cert">
+        <div class="cert-dot"></div>
+        <div>
+          <div class="cert-name">Programming Foundations: Beyond the Fundamentals</div>
+          <div class="cert-issuer">LinkedIn &nbsp;·&nbsp; Issued Jan 2026</div>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-dot"></div>
+        <div>
+          <div class="cert-name">Programming Foundations: Algorithms</div>
+          <div class="cert-issuer">LinkedIn &nbsp;·&nbsp; Issued Dec 2025</div>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-dot"></div>
+        <div>
+          <div class="cert-name">Relational Databases Essential Training</div>
+          <div class="cert-issuer">LinkedIn Learning</div>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-dot"></div>
+        <div>
+          <div class="cert-name">MySQL Essential Training</div>
+          <div class="cert-issuer">LinkedIn Learning</div>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-dot"></div>
+        <div>
+          <div class="cert-name">CSS Essential Training</div>
+          <div class="cert-issuer">LinkedIn Learning</div>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-dot"></div>
+        <div>
+          <div class="cert-name">Software Testing Foundations: Testing throughout SDLC</div>
+          <div class="cert-issuer">LinkedIn Learning</div>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-dot"></div>
+        <div>
+          <div class="cert-name">Technology and Design Ethics</div>
+          <div class="cert-issuer">LinkedIn Learning</div>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-dot"></div>
+        <div>
+          <div class="cert-name">UX Design: Overview</div>
+          <div class="cert-issuer">LinkedIn Learning</div>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-dot"></div>
+        <div>
+          <div class="cert-name">Git for Teams</div>
+          <div class="cert-issuer">LinkedIn Learning</div>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-dot"></div>
+        <div>
+          <div class="cert-name">Certificate of Achievement — CCNA</div>
+          <div class="cert-issuer">Cisco Networking Academy</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECOMMENDATION -->
+    <div style="margin-top: 4rem;">
+      <div class="section-header" style="margin-bottom: 2rem;">
+        <span class="section-num" style="font-size:10px;">05</span>
+        <h2 class="section-title" style="font-size: 2rem;">Recommendation</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="rec">
+        <p class="rec-text">Knowledgeable and helpful developer.</p>
+        <div class="rec-author">— Taren Pang &nbsp;·&nbsp; Full Stack Developer &nbsp;·&nbsp; June 2022</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="inner">
+    <div class="footer-name">Mark Gomez</div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/mark-gomez-26822769/" target="_blank">LinkedIn</a>
+      <a href="mailto:">Contact</a>
+    </div>
+    <div class="footer-copy">Sr. Data Center Engineer · Software Engineer · San Jose, California · NVIDIA</div>
+  </div>
+</footer>
+
+<script>
+  // Scroll-triggered reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.job, .skill-group, .edu-card, .cert').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
